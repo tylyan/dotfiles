@@ -11,10 +11,10 @@ This is a dotfiles repository for managing macOS system configuration files usin
 ### Directory Structure
 
 The repository uses GNU Stow's package-based approach:
-- **`config/`**: Contains `.config/` with application configs (karabiner, nvim, kitty, etc.)
+- **`config/`**: Contains `.config/` with application configs (karabiner, nvim, kitty, alacritty, tmux scripts) and `.claude/` with global Claude Code config
 - **`zsh/`**: Contains `.zshrc` with all shell configuration
 - **`tmux/`**: Contains `.tmux.conf`
-- **`vim/`**: Contains vim-related configurations
+- **`vim/`**: Contains vim-related configurations (not stowed by `install.sh`)
 - **`install.sh`**: Main installation script
 
 Each directory represents a "stow package" that will be symlinked to `$HOME` when `stow <package>` is executed.
@@ -38,11 +38,14 @@ Run the installation script to set up the entire environment:
 This script:
 1. Checks for dependencies (curl, git)
 2. Installs Homebrew if not present
-3. Installs formulae: coreutils, nvim, tmux, zsh, stow, node, python
-4. Installs casks: kitty, alfred, rectangle, karabiner-elements, font-Hack, visual-studio-code, todoist
-5. Installs tmux plugin manager (TPM)
-6. Neovim uses lazy.nvim (auto-bootstraps on first run)
-7. Runs `stow` on config, zsh, and tmux packages
+3. Installs formulae: coreutils, nvim, tmux, zsh, stow, nvm, uv, fzf, fd
+4. Installs casks: ghostty, tinycast, rectangle, karabiner-elements, font-hack-nerd-font, visual-studio-code, claude-code, t3-code
+5. Installs Node LTS via nvm, then mise via npm into `~/.local` (so it is on PATH without loading nvm)
+6. Installs tmux plugin manager (TPM)
+7. Neovim uses lazy.nvim (auto-bootstraps on first run)
+8. Runs `stow` on config, zsh, and tmux packages, backing up conflicting files to `~/.dotfiles-backup/<timestamp>/`
+
+Use `./install.sh link` to only (re)stow configs.
 
 ### Manual Stowing
 
@@ -69,6 +72,7 @@ After modifying configuration files:
 ## Important Notes
 
 - The repository uses git for version control
-- Zsh config auto-installs zplug and FZF on first run if not present
+- Zsh config auto-installs zplug on first run if not present (fzf and fd come from Homebrew)
 - Neovim uses Mason for LSP server management; config is modular under `lua/plugins/`
-- The `.gitignore` filters most configs but allows karabiner, nvim, and kitty
+- The `.gitignore` filters most configs under `config/.config/` but allows alacritty, karabiner, nvim, kitty, and tmux scripts
+- Stow aborts a whole package if any target already exists and isn't a stow symlink; `install.sh` backs such targets up first

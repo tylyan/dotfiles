@@ -4,7 +4,6 @@
 export EDITOR="nvim"
 export ZPLUG_HOME="$HOME/.zplug"
 export ZSH_AUTOSUGGEST_USE_ASYNC=1
-export FZF_HOME="$HOME/.fzf"
 export FZF_DEFAULT_COMMAND="fd --type file --hidden --exclude .git"
 export FZF_CTRL_T_COMMAND="$FZF_DEFAULT_COMMAND"
 export FZF_ALT_C_COMMAND="fd --type d --hidden --exclude .git"
@@ -19,6 +18,7 @@ export BUN_INSTALL="$HOME/.bun"
 typeset -U path
 path=(
     $HOME/bin
+    $HOME/.local/bin
     $BUN_INSTALL/bin
     $PNPM_HOME
     /usr/local/bin
@@ -31,9 +31,6 @@ path=(
 # =============================================================================
 [[ ! -d $ZPLUG_HOME ]] \
     && { echo "Installing zplug..."; curl -sL --proto-redir -all,https https://raw.githubusercontent.com/zplug/installer/master/installer.zsh | zsh }
-
-[[ ! -d $FZF_HOME ]] \
-    && { echo "Installing fzf..."; git clone --depth 1 https://github.com/junegunn/fzf.git $FZF_HOME && $FZF_HOME/install }
 
 # =============================================================================
 # History Settings
@@ -77,7 +74,6 @@ zplug "zsh-users/zsh-autosuggestions"
 zplug "zsh-users/zsh-syntax-highlighting", defer:2
 zplug "zsh-users/zsh-history-substring-search", defer:3
 zplug "sindresorhus/pure", use:pure.zsh, from:github, as:theme
-zplug "sharkdp/fd", from:gh-r, as:command, rename-to:fd, use:"*darwin*"
 zplug load
 
 # Install plugins if there are plugins that have not been installed
@@ -92,7 +88,7 @@ fi
 # Tool Initializations
 # =============================================================================
 # fzf
-[ -f ~/.fzf.zsh ] && source ~/.fzf.zsh
+(( $+commands[fzf] )) && source <(fzf --zsh)
 
 # nvm (lazy loaded)
 nvm() {
@@ -103,12 +99,6 @@ nvm() {
 node() { nvm use default; node "$@"; }
 npm() { nvm use default; npm "$@"; }
 npx() { nvm use default; npx "$@"; }
-
-# zoxide
-eval "$(zoxide init zsh)"
-
-# local env
-. "$HOME/.local/bin/env"
 
 # =============================================================================
 # Aliases
@@ -122,10 +112,7 @@ alias mkdir="mkdir -pv"
 # [MacOS] need to use GNU ls for gdircolors: https://github.com/arcticicestudio/nord-dircolors/issues/7
 alias ls="gls --color=always"
 alias l="ls -FGlAhp"
-alias ll="eza -alh"
-
-# Navigation
-alias cd="z"
+alias ll="ls -alh"
 
 # Tools
 alias less="less -FSRXc"
@@ -165,4 +152,4 @@ autoload -U +X bashcompinit && bashcompinit
 
 # bun
 [ -s "/Users/tommy/.bun/_bun" ] && source "/Users/tommy/.bun/_bun"
-eval "$(mise activate zsh)"
+(( $+commands[mise] )) && eval "$(mise activate zsh)"
