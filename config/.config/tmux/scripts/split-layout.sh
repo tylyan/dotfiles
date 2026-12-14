@@ -28,6 +28,8 @@ tmux split-window -v -c "#{pane_current_path}"
 tmux split-window -v -c "#{pane_current_path}"
 
 # Step 3: Resize the right panes to achieve 10%, 70%, 20% distribution
+# Pane numbers assume pane-base-index 1 (set in .tmux.conf): left = 1,
+# right = 2 (top), 3 (middle), 4 (bottom)
 # Select the top-right pane and resize to 10%
 tmux select-pane -t 2
 tmux resize-pane -y 10%
@@ -39,6 +41,6 @@ tmux resize-pane -y 70%
 # The bottom pane will automatically take the remaining 20%
 
 # Select the left pane to return focus
-tmux select-pane -t 0
+tmux select-pane -t 1
 
 exit 0

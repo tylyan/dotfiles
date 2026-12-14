@@ -22,6 +22,7 @@ to `~/.dotfiles-backup/<timestamp>/` before stowing.
 - **mise**: installed via npm into `~/.local` so it is on `PATH` without
   loading nvm and survives switching Node versions
 - **TPM**: tmux plugin manager
+- **Catppuccin**: tmux theme (v2.3.2), cloned into the stowed `~/.config/tmux/plugins/` (git-ignored)
 
 ## What's Included
 

@@ -108,6 +108,13 @@ install_config() {
 
     [[ -d "$BACKUP_DIR" ]] && echo "existing files were backed up to $BACKUP_DIR"
 
+    # catppuccin tmux theme, loaded directly by .tmux.conf (not via TPM).
+    # Cloned after stowing so it lands inside the stowed ~/.config/tmux
+    # (git-ignored) instead of creating a real directory that conflicts.
+    local catppuccin_dir="$HOME/.config/tmux/plugins/catppuccin/tmux"
+    [[ -d "$catppuccin_dir" ]] \
+        || git -c advice.detachedHead=false clone -b v2.3.2 --depth 1 https://github.com/catppuccin/tmux.git "$catppuccin_dir"
+
     # TODO: move extra config files like zsh/autosuggestion-settings.zsh to where the belong
 
     echo "done."

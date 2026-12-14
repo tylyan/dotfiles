@@ -41,7 +41,7 @@ This script:
 3. Installs formulae: coreutils, nvim, tmux, zsh, stow, nvm, uv, fzf, fd
 4. Installs casks: ghostty, tinycast, rectangle, karabiner-elements, font-hack-nerd-font, visual-studio-code, claude-code, t3-code
 5. Installs Node LTS via nvm, then mise via npm into `~/.local` (so it is on PATH without loading nvm)
-6. Installs tmux plugin manager (TPM)
+6. Installs tmux plugin manager (TPM), and after stowing, the Catppuccin tmux theme (v2.3.2) into `~/.config/tmux/plugins/catppuccin/tmux`
 7. Neovim uses lazy.nvim (auto-bootstraps on first run)
 8. Runs `stow` on config, zsh, and tmux packages, backing up conflicting files to `~/.dotfiles-backup/<timestamp>/`
 
